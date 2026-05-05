@@ -1,24 +1,30 @@
 // navigation.js
 document.addEventListener('DOMContentLoaded', () => {
     
-    // --- Mobile Menu Logic ---
+    // ==========================================
+    // 1. Mobile Menu Logic
+    // ==========================================
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    }
 
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('active');
+            if (navMenu) navMenu.classList.remove('active');
         });
     });
 
-    // --- Active Link Highlighting on Scroll ---
+    // ==========================================
+    // 2. Active Link Highlighting on Scroll
+    // ==========================================
     window.addEventListener('scroll', () => {
         let current = '';
         const sections = document.querySelectorAll('section');
@@ -32,14 +38,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
         navLinks.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('href').includes(current)) {
+            if (link.getAttribute('href').includes(current) && current !== '') {
                 link.classList.add('active');
             }
         });
     });
 
-    // --- Contact Form Mail Handler ---
+    // ==========================================
+    // 3. Project Filtering Logic
+    // ==========================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    if (filterButtons.length > 0 && projectCards.length > 0) {
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove 'active' class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add 'active' class to the clicked button
+                button.classList.add('active');
+
+                // Get the filter category (all, fullstack, backend, frontend)
+                const filterValue = button.getAttribute('data-filter');
+
+                // Loop through cards and show/hide based on category
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || category === filterValue) {
+                        // Use 'flex' instead of 'block' to maintain your card layout
+                        card.style.display = 'flex'; 
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    // ==========================================
+    // 4. Contact Form Mail Handler
+    // ==========================================
     const contactForm = document.getElementById('contactForm');
+    
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault(); // Stop the form from refreshing the page
@@ -54,6 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
             
             window.location.href = "mailto:nvsrabi4@gmail.com?subject=" + subject + "&body=" + body;
+
+            // Clear the form fields after sending
+            contactForm.reset();
         });
     }
 });

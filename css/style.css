@@ -327,23 +327,45 @@ img { max-width: 100%; display: block; }
     font-size: 0.9rem;
 }
 
-/* Projects Section */
+/* -------------------------------------- */
+/* Filtering & Project Cards Logic */
+/* -------------------------------------- */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    border: 1px solid #e2e8f0;
+    background-color: white;
+    color: var(--text-dark);
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #f8fafc;
+}
+
+.filter-btn.active {
+    background: var(--primary-gradient);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
-}
-
-/* Clickable Card Link */
-.project-card-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    transition: var(--transition);
-}
-
-.project-card-link:hover {
-    transform: translateY(-8px);
 }
 
 .project-card {
@@ -356,10 +378,11 @@ img { max-width: 100%; display: block; }
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
-.project-card-link:hover .project-card {
+.project-card:hover {
+    transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
     border-color: var(--primary-color);
 }
@@ -398,6 +421,43 @@ img { max-width: 100%; display: block; }
     border-radius: 4px;
     margin-right: 5px;
     font-weight: 500;
+}
+
+/* Live Demo & View Code Buttons */
+.card-links {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.card-links a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-demo {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.btn-demo:hover {
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn-code {
+    background: #f8fafc;
+    color: var(--text-dark);
+    border: 1px solid #e2e8f0;
+}
+
+.btn-code:hover {
+    background: #f1f5f9;
 }
 
 /* Certifications Section */
